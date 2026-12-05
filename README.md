@@ -1,54 +1,87 @@
-# HexaCart Project
+<div align="center">
 
-HexaCart is a MEARN (MongoDB, Express.js, Angular, React, Node.js) project designed to bring you a cutting-edge, feature-rich online marketplace.
+# HexaCart API
 
-# Frontend
+**The backend of HexaCart, a full-stack shop: products, orders, payments and the admin's numbers.**
 
-The frontend of HexaCart is built with React and Vite.
+An Express API in TypeScript on MongoDB. It stores products with uploaded images, takes orders, creates Stripe payment intents, manages coupons, and works out the dashboard's statistics, cached in memory.
 
-### Features
+![Node.js](https://img.shields.io/badge/Node.js-Express-1a1b26?style=for-the-badge&logo=express&logoColor=c0caf5&labelColor=292e42) ![TypeScript](https://img.shields.io/badge/TypeScript-5-1a1b26?style=for-the-badge&logo=typescript&logoColor=6b8fe0&labelColor=292e42) ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-1a1b26?style=for-the-badge&logo=mongodb&logoColor=9ece6a&labelColor=292e42) ![Stripe](https://img.shields.io/badge/Stripe-intents-1a1b26?style=for-the-badge&logo=stripe&logoColor=bb9af7&labelColor=292e42)
 
-- **Redux Toolkit:** State management library for React applications. (`@reduxjs/toolkit` v2.0.1)
-- **Stripe:** Integration for handling payments using Stripe. (`@stripe/react-stripe-js` v2.4.0, `@stripe/stripe-js` v2.4.0)
-- **Axios:** HTTP client for making API requests. (`@types/axios` v0.14.0, `axios` v1.6.5)
-- **Chart.js:** Charting library for visualizing data. (`chart.js` v4.4.1)
-- **Firebase:** Cloud services for authentication and more. (`firebase` v10.7.1)
-- **Moment:** Library for handling dates and times. (`moment` v2.30.1)
-- **React:** JavaScript library for building user interfaces. (`react` v18.2.0)
-- **React Chartjs 2:** React wrapper for Chart.js. (`react-chartjs-2` v5.2.0)
-- **React DOM:** Entry point to the React library for the DOM. (`react-dom` v18.2.0)
-- **React Hot Toast:** Toast notification library for React. (`react-hot-toast` v2.4.1)
-- **React Icons:** Icon library for React. (`react-icons` v4.12.0)
-- **React Redux:** Official React bindings for Redux. (`react-redux` v9.0.4)
-- **React Router DOM:** Declarative routing for React.js. (`react-router-dom` v6.21.1)
-- **React Table:** Table library for React applications. (`react-table` v7.8.0)
-- **Sass:** CSS preprocessor for styling. (`sass` v1.69.6)
-- **TypeScript ESLint:** Linting utility for TypeScript. (`@typescript-eslint/eslint-plugin` v6.14.0, `@typescript-eslint/parser` v6.14.0)
-- **Vite:** Opinionated web dev build tool that serves your code via native ES modules. (`vite` v5.0.11)
+<sub>Part of **HexaCart** &nbsp;·&nbsp; [frontend](https://github.com/sami999khan999/hexa-cart-frontend) &nbsp;·&nbsp; **backend** (this repo)</sub>
 
-# Backend
+[**Features**](#features) &nbsp;·&nbsp; [**Getting started**](#getting-started) &nbsp;·&nbsp; [**Development**](#development)
 
-The backend of HexaCart is built with Node.js and Express.js.
+</div>
 
-### Features
+<p align="center"><img src="docs/readme/divider.svg" width="100%" height="48" alt=""></p>
 
-- **CORS:** Middleware for handling Cross-Origin Resource Sharing. (`cors` v2.8.5)
-- **Dotenv:** Load environment variables from a .env file. (`dotenv` v16.3.1)
-- **Express:** Web application framework for Node.js. (`express` v4.18.2)
-- **Mongoose:** MongoDB object modeling for Node.js. (`mongoose` v8.0.3)
-- **Morgan:** HTTP request logger middleware. (`morgan` v1.10.0)
-- **Multer:** Middleware for handling multipart/form-data. (`multer` v1.4.5-lts.1)
-- **Node Cache:** In-memory caching library. (`node-cache` v5.1.2)
-- **Stripe:** Integration for handling payments using Stripe. (`stripe` v14.11.0)
-- **UUID:** Library for generating unique identifiers. (`uuid` v9.0.1)
-- **Validator:** Library for validating and sanitizing strings. (`validator` v13.11.0)
-- **TypeScript:** Superset of JavaScript that adds static types. (`typescript` v5.3.3)
+<h3 align="center">Features</h3>
+<p align="center">Five routers under <code>/api/v1</code>.</p>
 
-## Getting Started
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top"><b>Users</b><br><sub><code>/user</code>: sign-up from Firebase, and the user list for admins.</sub></td>
+    <td width="33%" align="center" valign="top"><b>Products</b><br><sub><code>/product</code>: create with an image (Multer), latest, categories, search with filters and pages.</sub></td>
+    <td width="33%" align="center" valign="top"><b>Orders</b><br><sub><code>/order</code>: place one, list yours or all, process and delete.</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><b>Payments</b><br><sub><code>/payment</code>: Stripe payment intents, and coupons to create, apply and delete.</sub></td>
+    <td align="center" valign="top"><b>Dashboard</b><br><sub><code>/dashboard</code>: stats plus the pie, bar and line charts' data.</sub></td>
+    <td align="center" valign="top"><b>Cached</b><br><sub>Products and stats kept in node-cache, cleared whenever the data they come from changes.</sub></td>
+  </tr>
+</table>
 
-### Frontend
+<p align="center"><img src="docs/readme/divider.svg" width="100%" height="48" alt=""></p>
 
-Clone the repository:
+<h3 align="center">Getting started</h3>
+<p align="center">Build the TypeScript, then start the server.</p>
 
-   ```bash
-   git clone https://github.com/sami999khan999/hexacart_client
+> [!NOTE]
+> Needs Node 18+, a MongoDB database and a Stripe secret key. Admin routes take the user's id as <code>?id=</code>.
+
+```sh
+git clone https://github.com/sami999khan999/hexa-cart-backend.git
+cd hexa-cart-backend
+npm install
+npm run build && npm start
+```
+
+<p align="center"><img src="docs/readme/divider.svg" width="100%" height="48" alt=""></p>
+
+<h3 align="center">Configuration</h3>
+<p align="center">Everything it reads from <code>.env</code>.</p>
+
+```sh
+PORT=4000                                   # where it listens
+MONGO_URI=mongodb://localhost/hexacart      # the database
+STRIPE_KEY=sk_…                             # Stripe's secret key
+PRODUCT_PER_PAGE=8                          # search results per page
+```
+
+<p align="center"><img src="docs/readme/divider.svg" width="100%" height="48" alt=""></p>
+
+<h3 align="center">Development</h3>
+<p align="center">The commands, and where things are.</p>
+
+```sh
+npm run watch    # tsc in watch mode
+npm run dev      # nodemon on dist/app.js
+npm run build    # tsc into dist/
+npm start        # node dist/app.js
+```
+
+```
+src/app.ts           Express, CORS, Morgan, the cache, the routers
+src/routes/          user, products, order, payment, stats
+src/controllers/     what each route does
+src/models/          the Mongoose schemas
+src/middlewares/     errors, admin check, uploads
+uploads/             product images
+```
+
+<p align="center"><img src="docs/readme/divider.svg" width="100%" height="48" alt=""></p>
+
+<h3 align="center">HexaCart API</h3>
+<p align="center"><a href="#hexacart-api">Back to top</a> &nbsp;·&nbsp; <a href="https://github.com/sami999khan999/hexa-cart-frontend">The frontend</a> &nbsp;·&nbsp; <a href="https://hexacart-client.vercel.app/">Live demo</a></p>
+<p align="center"><sub>Made by <a href="https://github.com/sami999khan999">sami999khan999</a> &nbsp;·&nbsp; ISC licence</sub></p>
